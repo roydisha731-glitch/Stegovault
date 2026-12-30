@@ -1,8 +1,159 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --bg-primary: #142315;
+    --bg-secondary: #192B19;
+    --card-surface: #1D321D;
+    --dark-surface: #102010;
+    --navbar-bg: #101F12;
+    --navbar-secondary: #162716;
+    --border-color: #3D5228;
+    --green-highlight: #526B32;
+    --gold-primary: #D4A83F;
+    --gold-highlight: #E0B84F;
+    --gold-darker: #B98B2F;
+    --text-primary: #F5F3E8;
+    --text-secondary: #D7D8C9;
+    --text-muted: #A8AD9B;
+    --color-online: #3E9B6B;
+    --color-error: #D65C5C;
+  }
+
   body {
-    @apply bg-slate-950 text-slate-100 antialiased min-h-screen selection:bg-cyan-500 selection:text-black;
+    background-color: #142315;
+    color: #F5F3E8;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(212, 168, 63, 0.35);
+    color: #FFFFFF;
+  }
+}
+
+/* Layered Surfaces & Glassmorphism Design Tokens */
+.glass-panel {
+  background: rgba(25, 45, 25, 0.72);
+  border: 1px solid rgba(212, 168, 63, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F5F3E8;
+}
+
+.glass-panel-interactive {
+  background: rgba(25, 45, 25, 0.72);
+  border: 1px solid rgba(212, 168, 63, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F5F3E8;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-interactive:hover {
+  background: rgba(29, 50, 29, 0.85);
+  border-color: rgba(212, 168, 63, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 16px rgba(212, 168, 63, 0.18);
+  transform: translateY(-1px);
+}
+
+.glass-card {
+  background: rgba(25, 45, 25, 0.70);
+  border: 1px solid rgba(212, 168, 63, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F5F3E8;
+}
+
+.glass-input {
+  background: rgba(20, 35, 20, 0.80);
+  border: 1px solid rgba(61, 82, 40, 0.60);
+  color: #F5F3E8;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: #D4A83F;
+  box-shadow: 0 0 0 2px rgba(212, 168, 63, 0.25);
+  background: rgba(25, 43, 25, 0.92);
+}
+
+/* Premium Elegant Gold Primary Button */
+.btn-gold {
+  background: linear-gradient(135deg, #E0B84F 0%, #D4A83F 100%);
+  color: #101F12;
+  font-weight: 700;
+  border: 1px solid rgba(212, 168, 63, 0.70);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.30), 0 0 12px rgba(212, 168, 63, 0.20);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background: linear-gradient(135deg, #E0B84F 0%, #B98B2F 100%);
+  color: #0A140B;
+  border-color: #E0B84F;
+  box-shadow: 0 6px 22px rgba(212, 168, 63, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-glass {
+  background: rgba(25, 43, 25, 0.85);
+  color: #F5F3E8;
+  border: 1px solid rgba(212, 168, 63, 0.30);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-glass:hover:not(:disabled) {
+  background: rgba(29, 50, 29, 0.95);
+  border-color: #D4A83F;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Very subtle background ambient drift */
+@keyframes ambientDrift1 {
+  0% { transform: translate(0px, 0px); }
+  50% { transform: translate(25px, -20px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+@keyframes ambientDrift2 {
+  0% { transform: translate(0px, 0px); }
+  50% { transform: translate(-20px, 25px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+.animate-ambient-1 {
+  animation: ambientDrift1 28s ease-in-out infinite;
+}
+
+.animate-ambient-2 {
+  animation: ambientDrift2 34s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-1,
+  .animate-ambient-2 {
+    animation: none !important;
+  }
+  .glass-panel-interactive:hover,
+  .btn-gold:hover:not(:disabled),
+  .btn-glass:hover:not(:disabled) {
+    transform: none !important;
   }
 }

@@ -19,6 +19,16 @@ class AuditLogResponse(BaseModel):
     user_agent: Optional[str] = None
     details: Optional[Dict[str, Any]] = None
 
+    @field_validator("timestamp", mode="after")
+    @classmethod
+    def ensure_utc(cls, v: datetime) -> datetime:
+        """Ensure timestamp is timezone-aware UTC for unambiguous ISO-8601 serialization."""
+        if v.tzinfo is None:
+            from datetime import timezone
+            return v.replace(tzinfo=timezone.utc)
+        from datetime import timezone
+        return v.astimezone(timezone.utc)
+
     @field_validator("details", mode="before")
     @classmethod
     def parse_details_json(cls, v: Any) -> Optional[Dict[str, Any]]:

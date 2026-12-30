@@ -8,9 +8,9 @@ export default function ProtectedRoute({ children, setActivePage, requiredPage }
 
   if (loading) {
     return (
-      <div className="py-24 flex flex-col items-center justify-center space-y-3 text-slate-400">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-400" />
-        <span className="text-xs font-mono">Authenticating session...</span>
+      <div className="py-24 flex flex-col items-center justify-center space-y-3 text-[#D7D8C9]">
+        <Loader2 className="w-8 h-8 animate-spin text-[#D4A83F]" />
+        <span className="text-xs font-mono text-[#D7D8C9]">Authenticating session...</span>
       </div>
     );
   }
@@ -18,13 +18,13 @@ export default function ProtectedRoute({ children, setActivePage, requiredPage }
   if (!user) {
     return (
       <div className="space-y-6">
-        <div className="max-w-md mx-auto p-4 rounded-2xl bg-cyan-950/40 border border-cyan-800/50 text-cyan-300 text-xs flex items-center space-x-3 text-left">
-          <div className="p-2 rounded-lg bg-cyan-900/60 text-cyan-400 shrink-0">
+        <div className="max-w-md mx-auto p-4 rounded-2xl bg-[#192B19] border border-[#3D5228] text-[#D7D8C9] text-xs flex items-center space-x-3 text-left shadow-lg">
+          <div className="p-2 rounded-lg bg-[#102010] text-[#D4A83F] shrink-0 border border-[#3D5228]">
             <Lock className="w-4 h-4" />
           </div>
           <div>
-            <span className="font-bold block text-slate-100">Authentication Required</span>
-            <span>Please sign in or create an account to access StegoVault features.</span>
+            <span className="font-bold block text-[#F5F3E8]">Authentication Required</span>
+            <span className="text-[#D7D8C9]">Please sign in or create an account to access StegoVault features.</span>
           </div>
         </div>
 

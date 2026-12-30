@@ -16,6 +16,8 @@ import {
   Activity
 } from 'lucide-react';
 
+import StegoVaultLogo from './StegoVaultLogo';
+
 export default function Navbar({ activePage, setActivePage, healthStatus, onRefreshHealth }) {
   const { user, logout } = useAuth();
 
@@ -28,15 +30,12 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
     { id: 'home', label: 'Home', icon: Home },
     { id: 'encode', label: 'Hide Data', icon: Lock },
     { id: 'decode', label: 'Extract Data', icon: Unlock },
-    { id: 'analyze', label: 'Analyze', icon: Search },
     { id: 'history', label: 'History', icon: Activity },
-    { id: 'about', label: 'About', icon: Info },
     { id: 'docs', label: 'Docs', icon: BookOpen },
   ];
 
   const unauthenticatedNavItems = [
     { id: 'home', label: 'Home', icon: Home },
-    { id: 'about', label: 'About', icon: Info },
     { id: 'docs', label: 'Docs', icon: BookOpen },
     { id: 'login', label: 'Login', icon: LogIn },
     { id: 'register', label: 'Register', icon: UserPlus },
@@ -45,35 +44,33 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
   const navItems = user ? authenticatedNavItems : unauthenticatedNavItems;
 
   return (
-    <header className="relative z-20 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <header className="relative z-20 border-b border-[#3D5228] bg-[#101F12]/95 backdrop-blur-md sticky top-0 transition-colors w-full">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 sm:py-0 min-h-16 flex items-center justify-between gap-2 sm:gap-4 flex-wrap sm:flex-nowrap">
         {/* Brand */}
         <button 
           onClick={() => setActivePage('home')}
-          className="flex items-center space-x-3 text-left group cursor-pointer focus:outline-none"
+          className="flex items-center space-x-2 sm:space-x-3 text-left group cursor-pointer focus:outline-none min-w-0 flex-shrink"
         >
-          <div className="h-10 w-10 rounded-lg bg-gradient-to-tr from-cyan-600 to-emerald-500 p-0.5 shadow-lg shadow-cyan-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-slate-950 rounded-[7px] flex items-center justify-center">
-              <Shield className="w-5 h-5 text-cyan-400 group-hover:text-cyan-300 transition-colors" />
-            </div>
-          </div>
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xl font-bold tracking-tight bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
-                StegoVault
+          <StegoVaultLogo 
+            className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-[0_0_12px_rgba(212,168,63,0.3)] group-hover:scale-105 transition-transform duration-200 flex-shrink-0"
+          />
+          <div className="min-w-0">
+            <div className="flex items-center space-x-1.5 sm:space-x-2 flex-wrap">
+              <span className="text-base sm:text-xl font-bold tracking-tight text-[#F5F3E8] truncate">
+                STEGO <span className="text-[#D4A83F]">VAULT</span>
               </span>
-              <span className="hidden md:inline-block text-[10px] font-mono text-cyan-400/90 bg-cyan-950/70 border border-cyan-800/50 px-1.5 py-0.5 rounded">
+              <span className="hidden md:inline-block text-[10px] font-mono text-[#D7D8C9] bg-[#162716] border border-[#3D5228] px-1.5 py-0.5 rounded shrink-0">
                 v1.1 (Argon2id + AES)
               </span>
             </div>
-            <p className="text-[10px] text-slate-400 hidden sm:block tracking-wide uppercase font-mono">
+            <p className="text-[9px] sm:text-[10px] text-[#D7D8C9]/80 tracking-wider uppercase font-mono truncate max-w-[210px] sm:max-w-none">
               Authenticated Image Steganography
             </p>
           </div>
         </button>
 
         {/* Navigation Tabs */}
-        <nav className="hidden lg:flex items-center space-x-1 bg-slate-900/80 border border-slate-800/90 p-1 rounded-xl">
+        <nav className="hidden xl:flex items-center space-x-1 bg-[#162716] border border-[#3D5228] p-1 rounded-xl backdrop-blur-sm shrink-0">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activePage === item.id;
@@ -81,13 +78,13 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
               <button
                 key={item.id}
                 onClick={() => setActivePage(item.id)}
-                className={`flex items-center space-x-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 cursor-pointer ${
+                className={`flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all duration-150 cursor-pointer ${
                   isActive
-                    ? 'bg-gradient-to-r from-cyan-500/20 to-teal-500/20 text-cyan-300 border border-cyan-500/40 shadow-sm shadow-cyan-500/10'
-                    : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
+                    ? 'bg-[#1D321D] text-[#D4A83F] border border-[#D4A83F]/40 shadow-sm shadow-black/20 font-semibold'
+                    : 'text-[#D7D8C9] hover:text-[#F5F3E8] hover:bg-white/[0.08]'
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-cyan-400' : 'text-slate-400'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? 'text-[#D4A83F]' : 'text-[#A8AD9B]'}`} />
                 <span>{item.label}</span>
               </button>
             );
@@ -95,35 +92,35 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
         </nav>
 
         {/* User Badge & Backend Indicator */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
+        <div className="flex items-center space-x-1.5 sm:space-x-3 shrink-0 ml-auto sm:ml-0">
           {user ? (
-            <div className="hidden sm:flex items-center space-x-2 bg-slate-900/90 border border-slate-800/90 px-3 py-1 rounded-xl text-xs">
-              <UserCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span className="text-slate-200 font-mono text-[11px] max-w-[120px] truncate" title={user.email}>
+            <div className="hidden sm:flex items-center space-x-2 bg-[#162716] border border-[#3D5228] px-2.5 py-1 rounded-xl text-xs backdrop-blur-sm max-w-[180px]">
+              <UserCheck className="w-3.5 h-3.5 text-[#D4A83F] shrink-0" />
+              <span className="text-[#F5F3E8] font-mono text-[11px] truncate" title={user.email}>
                 {user.email}
               </span>
-              <span className="text-[9px] uppercase font-mono px-1 py-0.2 bg-emerald-950 text-emerald-300 border border-emerald-800/50 rounded">
+              <span className="text-[9px] uppercase font-mono px-1 py-0.2 bg-[#101F12] text-[#D4A83F] border border-[#3D5228] rounded font-bold shrink-0">
                 {user.role}
               </span>
               <button
                 onClick={handleLogout}
                 title="Sign Out"
-                className="ml-1 p-1 text-slate-400 hover:text-red-400 transition cursor-pointer"
+                className="ml-0.5 p-1 text-[#A8AD9B] hover:text-[#D65C5C] transition cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
               </button>
             </div>
           ) : (
-            <div className="hidden sm:flex items-center space-x-1.5">
+            <div className="hidden sm:flex items-center space-x-2">
               <button
                 onClick={() => setActivePage('login')}
-                className="px-3 py-1 rounded-lg text-xs font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-cyan-500/40 transition cursor-pointer"
+                className="px-3 py-1.5 rounded-xl text-xs font-medium text-[#D7D8C9] hover:text-[#F5F3E8] bg-[#162716] border border-[#3D5228] hover:border-[#D4A83F] transition cursor-pointer"
               >
                 Login
               </button>
               <button
                 onClick={() => setActivePage('register')}
-                className="px-3 py-1 rounded-lg text-xs font-semibold text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:from-cyan-300 hover:to-emerald-300 transition cursor-pointer"
+                className="px-3 py-1.5 rounded-xl text-xs font-semibold btn-gold cursor-pointer"
               >
                 Register
               </button>
@@ -131,30 +128,30 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
           )}
 
           {/* Health Status Indicator */}
-          <div className="flex items-center space-x-2 px-2.5 py-1 rounded-full bg-slate-900/90 border border-slate-800 text-xs">
+          <div className="flex items-center space-x-1.5 sm:space-x-2 px-2 sm:px-2.5 py-1 rounded-full bg-[#162716] border border-[#3D5228] text-xs backdrop-blur-sm shrink-0">
             <span className="relative flex h-2 w-2">
               {healthStatus.loading ? (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4A83F] opacity-75"></span>
               ) : healthStatus.connected ? (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3E9B6B] opacity-75"></span>
               ) : (
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D65C5C] opacity-75"></span>
               )}
               <span className={`relative inline-flex rounded-full h-2 w-2 ${
                 healthStatus.loading 
-                  ? 'bg-amber-500' 
+                  ? 'bg-[#D4A83F]' 
                   : healthStatus.connected 
-                  ? 'bg-emerald-500' 
-                  : 'bg-red-500'
+                  ? 'bg-[#3E9B6B]' 
+                  : 'bg-[#D65C5C]'
               }`}></span>
             </span>
-            <span className="text-slate-400 text-[11px] hidden sm:inline">API:</span>
-            <span className={`font-mono text-[11px] font-medium ${
+            <span className="text-[#A8AD9B] text-[10px] sm:text-[11px] hidden md:inline">API:</span>
+            <span className={`font-mono text-[10px] sm:text-[11px] font-medium ${
               healthStatus.loading 
-                ? 'text-amber-400' 
+                ? 'text-[#D4A83F]' 
                 : healthStatus.connected 
-                ? 'text-emerald-400' 
-                : 'text-red-400'
+                ? 'text-[#3E9B6B]' 
+                : 'text-[#D65C5C]'
             }`}>
               {healthStatus.loading ? 'Checking' : healthStatus.connected ? 'Online' : 'Offline'}
             </span>
@@ -164,15 +161,15 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
             onClick={onRefreshHealth}
             disabled={healthStatus.loading}
             title="Ping Backend API"
-            className="p-1.5 rounded-lg bg-slate-900 border border-slate-800 hover:border-cyan-500/50 hover:text-cyan-400 transition-colors disabled:opacity-50 cursor-pointer"
+            className="p-1.5 rounded-xl bg-[#162716] border border-[#3D5228] hover:border-[#D4A83F]/50 hover:text-[#F5F3E8] transition-colors disabled:opacity-50 cursor-pointer shrink-0"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${healthStatus.loading ? 'animate-spin text-cyan-400' : 'text-slate-400'}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${healthStatus.loading ? 'animate-spin text-[#F5F3E8]' : 'text-[#A8AD9B]'}`} />
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Bar */}
-      <div className="lg:hidden border-t border-slate-800/80 bg-slate-950/95 px-2 py-1.5 flex items-center justify-around overflow-x-auto">
+      {/* Mobile / Tablet Navigation Bar */}
+      <div className="xl:hidden border-t border-[#3D5228] bg-[#101F12]/95 px-2 py-1.5 flex items-center justify-around overflow-x-auto gap-1">
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = activePage === item.id;
@@ -180,19 +177,21 @@ export default function Navbar({ activePage, setActivePage, healthStatus, onRefr
             <button
               key={item.id}
               onClick={() => setActivePage(item.id)}
-              className={`flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium transition cursor-pointer shrink-0 ${
-                isActive ? 'text-cyan-400 bg-cyan-950/40 border border-cyan-800/40' : 'text-slate-400 hover:text-slate-200'
+              className={`flex flex-col items-center py-1 px-2.5 rounded-lg text-[10px] font-medium transition cursor-pointer shrink-0 min-w-[50px] ${
+                isActive 
+                  ? 'text-[#D4A83F] bg-[#1D321D] border border-[#D4A83F]/40 font-semibold' 
+                  : 'text-[#D7D8C9] hover:text-[#F5F3E8]'
               }`}
             >
               <Icon className="w-4 h-4 mb-0.5" />
-              <span>{item.label}</span>
+              <span className="truncate max-w-[64px]">{item.label}</span>
             </button>
           );
         })}
         {user && (
           <button
             onClick={handleLogout}
-            className="flex flex-col items-center py-1 px-2 rounded-lg text-[10px] font-medium text-red-400 hover:text-red-300 transition cursor-pointer shrink-0"
+            className="flex flex-col items-center py-1 px-2.5 rounded-lg text-[10px] font-medium text-[#D65C5C] hover:text-rose-300 transition cursor-pointer shrink-0 min-w-[50px]"
           >
             <LogOut className="w-4 h-4 mb-0.5" />
             <span>Logout</span>

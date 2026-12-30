@@ -135,7 +135,7 @@ def test_api_encode_oversized_message():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("tiny.png", tiny_png, "image/png")},
-        data={"message": huge_msg, "password": "Pass"},
+        data={"message": huge_msg, "password": "StrongPassphrase12!"},
     )
     assert response.status_code == 400
     assert "too large" in response.json()["detail"].lower()
@@ -149,7 +149,7 @@ def test_api_invalid_image_corrupted_data():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("corrupted.png", fake_png_bytes, "image/png")},
-        data={"message": "Secret", "password": "Pass"},
+        data={"message": "Secret", "password": "StrongPassphrase12!"},
     )
     assert response.status_code == 400
     assert "Invalid image" in response.json()["detail"]
@@ -163,7 +163,7 @@ def test_api_missing_required_fields():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("test.png", png_bytes, "image/png")},
-        data={"password": "Pass"},
+        data={"password": "StrongPassphrase12!"},
     )
     assert response.status_code == 422
 
@@ -188,7 +188,7 @@ def test_api_unsupported_file_format():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("test.jpg", jpeg_bytes, "image/jpeg")},
-        data={"message": "Secret", "password": "Pass"},
+        data={"message": "Secret", "password": "StrongPassphrase12!"},
     )
     assert response.status_code == 400
     assert "Unsupported image format" in response.json()["detail"]
@@ -216,8 +216,9 @@ def test_api_analyze_clean_and_stego_images():
     encode_res = client.post(
         "/api/stego/encode",
         files={"image": ("clean.png", clean_png, "image/png")},
-        data={"message": "Embedded Payload", "password": "Key1"},
+        data={"message": "Embedded Payload", "password": "StrongPassphrase12!"},
     )
+    assert encode_res.status_code == 200
     stego_png = encode_res.content
 
     res_stego = client.post(

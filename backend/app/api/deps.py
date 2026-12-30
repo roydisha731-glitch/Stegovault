@@ -71,3 +71,27 @@ async def get_current_active_user(
             detail="Inactive user account.",
         )
     return current_user
+
+
+async def get_optional_current_user(
+    request: Request,
+    bearer: Optional[HTTPAuthorizationCredentials] = Depends(security_bearer),
+    db: Session = Depends(get_db),
+) -> Optional[User]:
+    """Best-effort user lookup that returns None instead of raising 401.
+
+    Used by logout so expired or corrupted cookies can always be cleared cleanly.
+    """
+    token: Optional[str] = None
+    if request.cookies and settings.COOKIE_NAME in request.cookies:
+        token = request.cookies.get(settings.COOKIE_NAME)
+    if not token and bearer and bearer.credentials:
+        token = bearer.credentials
+    if not token:
+        return None
+
+    payload = decode_access_token(token)
+    if not payload or "sub" not in payload:
+        return None
+
+    return AuthService.get_user_by_id(db, payload["sub"])

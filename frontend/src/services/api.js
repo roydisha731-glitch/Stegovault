@@ -10,24 +10,51 @@ const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$
  */
 async function handleResponseError(response) {
   let errorMessage = `Request failed with status ${response.status}`;
-  
+
+  // Read response body once to avoid double-consumption stream errors
+  const rawText = await response.text().catch(() => '');
+  let parsedDetail = null;
+  if (rawText) {
+    try {
+      const errorData = JSON.parse(rawText);
+      if (errorData && errorData.detail) {
+        parsedDetail = typeof errorData.detail === 'string'
+          ? errorData.detail
+          : JSON.stringify(errorData.detail);
+      }
+    } catch {
+      // Non-JSON response body (e.g. reverse proxy HTML/plain text)
+    }
+  }
+
   if (response.status === 429) {
-    const error = new Error("Too many requests. Please wait a moment and try again.");
+    const error = new Error(parsedDetail || 'Too many requests. Please wait a moment and try again.');
     error.status = 429;
     throw error;
   }
 
-  try {
-    const errorData = await response.json();
-    if (errorData && errorData.detail) {
-      errorMessage = typeof errorData.detail === 'string' 
-        ? errorData.detail 
-        : JSON.stringify(errorData.detail);
-    }
-  } catch {
-    const errorText = await response.text().catch(() => null);
-    if (errorText) errorMessage = errorText;
+  if (response.status === 503) {
+    const error = new Error(
+      parsedDetail || 'StegoVault service is temporarily busy or unavailable (503). Please retry shortly.'
+    );
+    error.status = 503;
+    throw error;
   }
+
+  if (response.status === 502 || response.status === 504) {
+    const error = new Error(
+      `Unable to reach the StegoVault backend API (${response.status}). Please verify the backend service is running and try again.`
+    );
+    error.status = response.status;
+    throw error;
+  }
+
+  if (parsedDetail) {
+    errorMessage = parsedDetail;
+  } else if (rawText && rawText.length < 300) {
+    errorMessage = rawText;
+  }
+
   const error = new Error(errorMessage);
   error.status = response.status;
   throw error;

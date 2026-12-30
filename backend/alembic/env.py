@@ -13,7 +13,7 @@ if str(backend_dir) not in sys.path:
 
 from app.core.config import settings
 from app.core.database import Base
-from app.models import User
+from app.models import AuditLog, User  # noqa: F401
 
 # Alembic Config object
 config = context.config

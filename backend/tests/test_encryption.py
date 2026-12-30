@@ -156,13 +156,13 @@ def test_tampered_ciphertext_fails_authentication():
 
 
 def test_tampered_nonce_fails_authentication():
-    """Verify that AES-GCM detects modifications to the nonce."""
+    """Verify that AES-GCM detects modifications to the nonce in v2 payloads."""
     plaintext = "Nonce tamper test"
     password = "NoncePassword"
 
     ciphertext = bytearray(encrypt_data(plaintext, password))
-    # Nonce is at position CRYPTO_MAGIC_LEN + 1 + SALT_SIZE = 4 + 1 + 16 = 21
-    nonce_pos = 21
+    # v2 header: MAGIC(4) + VERSION(1) + KDF_PARAMS(3) + SALT(16) = 24 -> nonce starts at byte 24
+    nonce_pos = 24
     ciphertext[nonce_pos] ^= 0x01
 
     with pytest.raises(StegoDecryptionError):

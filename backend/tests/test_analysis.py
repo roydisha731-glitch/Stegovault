@@ -108,7 +108,7 @@ def test_api_analyze_dual_upload_comparison():
     encode_res = client.post(
         "/api/stego/encode",
         files={"image": ("orig.png", orig_png, "image/png")},
-        data={"message": "Classified Data", "password": "Pass"},
+        data={"message": "Classified Data", "password": "StrongPassphrase12!"},
     )
     assert encode_res.status_code == 200
     stego_png = encode_res.content

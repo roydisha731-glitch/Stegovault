@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import Navbar from './components/Navbar';
+import TopBar from './components/TopBar';
+import Sidebar from './components/Sidebar';
 import HomePage from './pages/HomePage';
 import EncodePage from './pages/EncodePage';
 import DecodePage from './pages/DecodePage';
@@ -10,15 +11,21 @@ import DocsPage from './pages/DocsPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import ProtectedRoute from './components/ProtectedRoute';
+import SplashScreen from './components/SplashScreen';
+import BackgroundOrbs from './components/BackgroundOrbs';
 import { AuthProvider } from './context/AuthContext';
 import { apiService } from './services/api';
-import { Shield } from 'lucide-react';
+import StegoVaultLogo from './components/StegoVaultLogo';
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false);
+
   const getInitialPage = () => {
     try {
       const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-      if (['encode', 'decode', 'analyze', 'history', 'about', 'docs', 'login', 'register'].includes(path)) {
+      if (['encode', 'decode', 'history', 'docs', 'login', 'register'].includes(path)) {
         return path;
       }
     } catch {
@@ -31,6 +38,7 @@ export default function App() {
 
   const handlePageChange = (newPage) => {
     setActivePage(newPage);
+    setIsMobileSidebarOpen(false);
     try {
       const targetPath = newPage === 'home' ? '/' : `/${newPage}`;
       if (window.location.pathname !== targetPath) {
@@ -45,7 +53,7 @@ export default function App() {
     const handlePopState = () => {
       try {
         const path = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-        if (['encode', 'decode', 'analyze', 'history', 'about', 'docs', 'login', 'register'].includes(path)) {
+        if (['encode', 'decode', 'history', 'docs', 'login', 'register'].includes(path)) {
           setActivePage(path);
         } else {
           setActivePage('home');
@@ -57,6 +65,17 @@ export default function App() {
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Accessibility: close mobile drawer on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape' && isMobileSidebarOpen) {
+        setIsMobileSidebarOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileSidebarOpen]);
 
   const [healthStatus, setHealthStatus] = useState({
     loading: true,
@@ -97,89 +116,131 @@ export default function App() {
 
   return (
     <AuthProvider>
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
-        {/* Decorative Grid & Ambient Background */}
-        <div className="fixed inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-40 -left-40 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl" />
-          <div className="absolute top-1/3 -right-40 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-10 left-1/3 w-96 h-96 bg-teal-500/5 rounded-full blur-3xl" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b12_1px,transparent_1px),linear-gradient(to_bottom,#1e293b12_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
+      {showSplash && <SplashScreen onFinish={() => setShowSplash(false)} />}
+      <div className="h-screen min-h-screen bg-[#142315] text-[#F5F3E8] flex font-sans selection:bg-[#D4A83F]/30 selection:text-[#FFFFFF] relative overflow-hidden">
+        {/* Atmospheric Floating Ambient Gradients Background */}
+        <BackgroundOrbs />
+
+        {/* Mobile Off-Canvas Drawer Backdrop */}
+        {isMobileSidebarOpen && (
+          <div
+            onClick={() => setIsMobileSidebarOpen(false)}
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden transition-opacity duration-300"
+          />
+        )}
+
+        {/* Mobile Off-Canvas Drawer */}
+        <div
+          className={`fixed inset-y-0 left-0 z-50 w-[270px] transform lg:hidden transition-transform duration-300 ease-in-out ${
+            isMobileSidebarOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          <Sidebar
+            activePage={activePage}
+            setActivePage={handlePageChange}
+            isMobile={true}
+            onClose={() => setIsMobileSidebarOpen(false)}
+            healthStatus={healthStatus}
+            onRefreshHealth={checkHealth}
+          />
         </div>
 
-        {/* Top Navigation */}
-        <Navbar
-          activePage={activePage}
-          setActivePage={handlePageChange}
-          healthStatus={healthStatus}
-          onRefreshHealth={checkHealth}
-        />
+        {/* Desktop Left Sidebar (Full Viewport Height) */}
+        <aside className="hidden lg:flex shrink-0 h-screen min-h-screen z-20">
+          <Sidebar
+            activePage={activePage}
+            setActivePage={handlePageChange}
+            isCollapsed={isDesktopCollapsed}
+            isMobile={false}
+            healthStatus={healthStatus}
+            onRefreshHealth={checkHealth}
+          />
+        </aside>
 
-        {/* Main Content Area */}
-        <main className="relative z-10 flex-1 max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full">
-          {activePage === 'home' && (
-            <HomePage 
-              setActivePage={handlePageChange} 
-              healthStatus={healthStatus} 
-            />
-          )}
+        {/* Main Area: Slim Top Bar + Independently Scrollable Page Content */}
+        <div className="flex-1 flex flex-col min-w-0 h-screen min-h-screen relative z-10 overflow-hidden">
+          {/* Slim Top Navigation Bar */}
+          <TopBar
+            activePage={activePage}
+            setActivePage={handlePageChange}
+            onToggleMobileSidebar={() => setIsMobileSidebarOpen(prev => !prev)}
+            isMobileSidebarOpen={isMobileSidebarOpen}
+            isDesktopCollapsed={isDesktopCollapsed}
+            onToggleDesktopSidebar={() => setIsDesktopCollapsed(prev => !prev)}
+            healthStatus={healthStatus}
+            onRefreshHealth={checkHealth}
+          />
 
-          {activePage === 'login' && (
-            <LoginPage 
-              setActivePage={handlePageChange} 
-            />
-          )}
+          {/* Independently Scrollable Page Content Column */}
+          <div className="flex-1 min-h-0 overflow-y-auto flex flex-col w-full">
+            <main className="relative z-10 flex-1 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 w-full min-w-0">
+              {activePage === 'home' && (
+                <HomePage 
+                  setActivePage={handlePageChange} 
+                  healthStatus={healthStatus} 
+                />
+              )}
 
-          {activePage === 'register' && (
-            <RegisterPage 
-              setActivePage={handlePageChange} 
-            />
-          )}
+              {activePage === 'login' && (
+                <LoginPage 
+                  setActivePage={handlePageChange} 
+                />
+              )}
 
-          {activePage === 'encode' && (
-            <ProtectedRoute setActivePage={handlePageChange} requiredPage="encode">
-              <EncodePage />
-            </ProtectedRoute>
-          )}
+              {activePage === 'register' && (
+                <RegisterPage 
+                  setActivePage={handlePageChange} 
+                />
+              )}
 
-          {activePage === 'decode' && (
-            <ProtectedRoute setActivePage={handlePageChange} requiredPage="decode">
-              <DecodePage />
-            </ProtectedRoute>
-          )}
+              {activePage === 'encode' && (
+                <ProtectedRoute setActivePage={handlePageChange} requiredPage="encode">
+                  <EncodePage />
+                </ProtectedRoute>
+              )}
 
-          {activePage === 'analyze' && (
-            <ProtectedRoute setActivePage={handlePageChange} requiredPage="analyze">
-              <AnalyzePage />
-            </ProtectedRoute>
-          )}
+              {activePage === 'decode' && (
+                <ProtectedRoute setActivePage={handlePageChange} requiredPage="decode">
+                  <DecodePage />
+                </ProtectedRoute>
+              )}
 
-          {activePage === 'history' && (
-            <ProtectedRoute setActivePage={handlePageChange} requiredPage="history">
-              <HistoryPage />
-            </ProtectedRoute>
-          )}
+              {activePage === 'analyze' && (
+                <ProtectedRoute setActivePage={handlePageChange} requiredPage="analyze">
+                  <AnalyzePage />
+                </ProtectedRoute>
+              )}
 
-          {activePage === 'about' && <AboutPage setActivePage={handlePageChange} />}
-          {activePage === 'docs' && <DocsPage />}
-        </main>
+              {activePage === 'history' && (
+                <ProtectedRoute setActivePage={handlePageChange} requiredPage="history">
+                  <HistoryPage />
+                </ProtectedRoute>
+              )}
 
-        {/* Footer */}
-        <footer className="relative z-10 border-t border-slate-800/80 bg-slate-950/90 py-6 mt-auto">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
-            <div className="flex items-center space-x-2">
-              <Shield className="w-4 h-4 text-cyan-500" />
-              <span className="font-semibold text-slate-400">StegoVault</span>
-              <span>•</span>
-              <span>Academic Cybersecurity Research Platform</span>
-            </div>
+              {activePage === 'about' && <AboutPage setActivePage={handlePageChange} />}
+              {activePage === 'docs' && <DocsPage />}
+            </main>
 
-            <div className="flex items-center space-x-4 font-mono text-[11px]">
-              <span className="text-slate-400">Auth: Argon2id + HttpOnly Cookies</span>
-              <span>•</span>
-              <span className="text-slate-400">Security: AES-256-GCM + LSB</span>
-            </div>
+            {/* Footer */}
+            <footer className="relative z-10 border-t border-[#3D5228] bg-[#101F12]/95 backdrop-blur-md py-5 px-4 sm:px-6 lg:px-8 mt-auto w-full">
+              <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between text-xs text-[#A8AD9B] gap-4 text-center sm:text-left">
+                <div className="flex items-center space-x-2 flex-wrap justify-center sm:justify-start">
+                  <StegoVaultLogo className="w-4 h-4 shrink-0" />
+                  <span className="font-semibold text-[#F5F3E8]">STEGO VAULT</span>
+                  <span>•</span>
+                  <span>Academic Cybersecurity Research Platform</span>
+                </div>
+
+                <div className="flex items-center space-x-2 sm:space-x-4 font-mono text-[10px] sm:text-[11px] flex-wrap justify-center">
+                  <span className="text-[#D7D8C9]">Auth: Argon2id + HttpOnly Cookies</span>
+                  <span className="hidden sm:inline">•</span>
+                  <span className="text-[#D7D8C9]">Security: AES-256-GCM + LSB</span>
+                </div>
+              </div>
+            </footer>
           </div>
-        </footer>
+        </div>
       </div>
     </AuthProvider>
   );

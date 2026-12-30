@@ -37,7 +37,7 @@ def test_security_oversized_file_upload(monkeypatch):
     response = client.post(
         "/api/stego/encode",
         files={"image": ("large.png", large_png, "image/png")},
-        data={"message": "Secret", "password": "Pass"},
+        data={"message": "Secret", "password": "StrongPassphrase12!"},
     )
     assert response.status_code == 413
     assert "exceeds maximum allowable limit" in response.json()["detail"].lower()
@@ -51,7 +51,7 @@ def test_security_extension_spoofing_rejected():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("malicious.png", fake_png, "image/png")},
-        data={"message": "Secret", "password": "Pass"},
+        data={"message": "Secret", "password": "StrongPassphrase12!"},
     )
     assert response.status_code == 400
     assert "does not match" in response.json()["detail"].lower()
@@ -66,7 +66,7 @@ def test_security_oversized_image_dimensions(monkeypatch):
     response = client.post(
         "/api/stego/encode",
         files={"image": ("oversized.png", oversized_dim_png, "image/png")},
-        data={"message": "Secret", "password": "Pass"},
+        data={"message": "Secret", "password": "StrongPassphrase12!"},
     )
     assert response.status_code == 400
     assert "exceed maximum allowable bounds" in response.json()["detail"].lower()
@@ -79,7 +79,7 @@ def test_security_empty_or_whitespace_message():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("test.png", png, "image/png")},
-        data={"message": "", "password": "Pass"},
+        data={"message": "", "password": "StrongPassphrase12!"},
     )
     assert response.status_code in (400, 422)
 
@@ -104,7 +104,7 @@ def test_security_tampered_stego_bits():
     encode_res = client.post(
         "/api/stego/encode",
         files={"image": ("test.png", png, "image/png")},
-        data={"message": "Authenticated Message", "password": "Pass"},
+        data={"message": "Authenticated Message", "password": "StrongPassphrase12!"},
     )
     assert encode_res.status_code == 200
     stego_bytes = bytearray(encode_res.content)
@@ -115,7 +115,7 @@ def test_security_tampered_stego_bits():
     decode_res = client.post(
         "/api/stego/decode",
         files={"image": ("stego.png", bytes(stego_bytes), "image/png")},
-        data={"password": "Pass"},
+        data={"password": "StrongPassphrase12!"},
     )
     # Must fail safely with 400, never leaking data or stack traces
     assert decode_res.status_code == 400
@@ -131,7 +131,7 @@ def test_security_error_response_sanitization():
     response = client.post(
         "/api/stego/decode",
         files={"image": ("corrupted.png", garbage_bytes, "image/png")},
-        data={"password": "Pass"},
+        data={"password": "StrongPassphrase12!"},
     )
     assert response.status_code == 400
     detail = response.json()["detail"]
@@ -148,7 +148,7 @@ def test_path_traversal_filename_handling():
     response = client.post(
         "/api/stego/encode",
         files={"image": ("../../../etc/passwd.png", png, "image/png")},
-        data={"message": "Safe", "password": "Pass"},
+        data={"message": "Safe", "password": "StrongPassphrase12!"},
     )
     
     # Should succeed because the app ignores the filename and processes in memory

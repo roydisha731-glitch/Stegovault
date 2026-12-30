@@ -19,6 +19,12 @@ _password_hasher = PasswordHasher(
     salt_len=16,
 )
 
+# Precomputed RFC 9106 Argon2id dummy hash (matching _password_hasher parameters)
+# used to equalize login response timing when a queried account does not exist.
+DUMMY_PASSWORD_HASH = (
+    "$argon2id$v=19$m=65536,t=3,p=4$u24TzqfIHru+BWUVNvJZXA$vj6r5sFyF2rO9bCnY6xT5JC2/6jyca0hpEI/R5A+myw"
+)
+
 # Email regex validation pattern
 EMAIL_REGEX = re.compile(r"^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$")
 
@@ -43,6 +49,13 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
         return False
     except Exception:
         return False
+
+
+def verify_dummy_password(plain_password: str) -> None:
+    """Perform a full Argon2id verification against a dummy hash to prevent
+    account-enumeration timing side-channels on unknown or inactive emails.
+    """
+    verify_password(plain_password or "dummy-timing-pad", DUMMY_PASSWORD_HASH)
 
 
 def normalize_email(email: str) -> str:

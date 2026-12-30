@@ -1,171 +1,210 @@
 import React from 'react';
 import { 
-  Shield, 
   Lock, 
-  Unlock, 
-  Search, 
   Key, 
-  EyeOff, 
+  BookOpen, 
+  ShieldCheck, 
   Binary, 
-  Zap, 
-  Server, 
-  CheckCircle2, 
-  ArrowRight 
+  Cpu, 
+  History, 
+  Server,
+  ArrowRight,
+  UserCheck
 } from 'lucide-react';
+import StegoVaultLogo from '../components/StegoVaultLogo';
 
 export default function HomePage({ setActivePage, healthStatus }) {
   return (
-    <div className="space-y-16 py-4">
-      {/* Hero Section */}
-      <section className="text-center max-w-4xl mx-auto space-y-6 pt-4 sm:pt-8">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-mono text-cyan-400 shadow-inner">
-          <Binary className="w-3.5 h-3.5 text-cyan-400" />
-          <span>Production-Grade Academic Cybersecurity Framework</span>
+    <div className="space-y-8 sm:space-y-10 py-2 w-full min-w-0">
+      {/* 1. Hero / Branding Section */}
+      <section className="relative overflow-hidden rounded-3xl border border-[#3D5228] bg-gradient-to-b from-[#1D321D] via-[#142315] to-[#102010] px-4 py-12 sm:px-8 sm:py-16 md:py-20 text-center flex flex-col items-center justify-center shadow-[0_20px_50px_rgba(0,0,0,0.45)] w-full min-w-0">
+        {/* Subtle Ambient Forest Lighting */}
+        <div 
+          className="absolute inset-0 pointer-events-none opacity-40"
+          style={{
+            background: 'radial-gradient(ellipse 70% 60% at 50% 45%, rgba(212, 168, 63, 0.08) 0%, rgba(61, 82, 40, 0.30) 55%, transparent 80%)'
+          }}
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 max-w-3xl mx-auto space-y-4 px-2 w-full min-w-0 flex flex-col items-center">
+          {/* StegoVault Brand Logo (Single Source of Truth) */}
+          <div className="mb-1">
+            <StegoVaultLogo
+              className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-[0_0_24px_rgba(212,168,63,0.35)]"
+            />
+          </div>
+
+          <h1 className="text-3xl min-[400px]:text-4xl sm:text-6xl md:text-7xl font-black font-sans tracking-tight leading-none">
+            <span className="text-[#F5F3E8] drop-shadow-[0_2px_14px_rgba(245,243,232,0.18)]">
+              STEGO
+            </span>{' '}
+            <span className="bg-gradient-to-r from-[#E0B84F] via-[#D4A83F] to-[#B98B2F] bg-clip-text text-transparent drop-shadow-[0_2px_16px_rgba(212,168,63,0.30)]">
+              VAULT
+            </span>
+          </h1>
+
+          <p className="text-xs sm:text-base md:text-xl font-medium tracking-wide sm:tracking-widest text-[#D7D8C9] font-sans">
+            Authenticated Cryptographic Image Vault
+          </p>
+
+          <p className="text-xs sm:text-sm text-[#A8AD9B] max-w-xl leading-relaxed">
+            StegoVault protects confidential data by encrypting payloads with AES-256-GCM before embedding them within lossless PNG carrier images via least-significant-bit steganography.
+          </p>
+
+          {/* Direct Quick Action Buttons */}
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+            <button
+              onClick={() => setActivePage('encode')}
+              className="px-5 py-2.5 rounded-xl text-xs font-bold btn-gold transition cursor-pointer flex items-center space-x-2 shadow-lg shadow-black/20"
+            >
+              <Lock className="w-4 h-4" />
+              <span>Hide Secret Data</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={() => setActivePage('decode')}
+              className="px-5 py-2.5 rounded-xl text-xs font-semibold btn-glass text-[#F5F3E8] hover:text-[#D4A83F] transition cursor-pointer flex items-center space-x-2"
+            >
+              <Key className="w-4 h-4 text-[#D4A83F]" />
+              <span>Extract Data</span>
+            </button>
+            <button
+              onClick={() => setActivePage('docs')}
+              className="px-4 py-2.5 rounded-xl text-xs font-medium text-[#D7D8C9] hover:text-[#F5F3E8] bg-[#162716] border border-[#3D5228] hover:border-[#D4A83F]/50 transition cursor-pointer flex items-center space-x-1.5"
+            >
+              <BookOpen className="w-3.5 h-3.5 text-[#A8AD9B]" />
+              <span>Documentation</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Compact "ABOUT STEGOVAULT" Section */}
+      <section className="glass-card rounded-3xl p-6 sm:p-8 space-y-6 text-left border border-[#3D5228] w-full min-w-0">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#3D5228]/50 pb-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center space-x-2 px-2.5 py-0.5 rounded-full bg-[#162716] border border-[#3D5228] text-[10px] font-mono text-[#D4A83F] font-bold uppercase tracking-wider">
+              <StegoVaultLogo className="w-3.5 h-3.5 shrink-0" />
+              <span>About StegoVault</span>
+            </div>
+            <h2 className="text-lg sm:text-2xl font-black text-[#F5F3E8] tracking-tight">
+              Cryptographic Steganography Architecture
+            </h2>
+          </div>
+          <span className="text-[10px] sm:text-xs font-mono text-[#D7D8C9] bg-[#162716] border border-[#3D5228] px-3 py-1 rounded-full self-start sm:self-auto font-medium">
+            Authentication Required • Zero Persistence
+          </span>
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-          Secure Image{' '}
-          <span className="bg-gradient-to-r from-cyan-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">
-            Steganography
-          </span>
-          <br />
-          & Cryptographic Vault
-        </h1>
-
-        <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto">
-          StegoVault combines <strong className="text-slate-200">AES-256-GCM Authenticated Encryption</strong> and <strong className="text-slate-200">Scrypt Key Derivation</strong> with pixel-level <strong className="text-slate-200">LSB Embedding</strong> to provide untraceable, tamper-proof covert data storage in lossless PNG images.
+        {/* Core Description */}
+        <p className="text-xs sm:text-sm text-[#D7D8C9] leading-relaxed max-w-4xl">
+          StegoVault is an authenticated image steganography platform that encrypts sensitive information before hiding it inside a carrier image. Unlike basic steganography utilities that embed raw text directly into pixels, StegoVault enforces a defense-in-depth model: all payloads are authenticated, Scrypt-derived, and AES-256-GCM encrypted in memory before lossless LSB pixel allocation.
         </p>
 
-        {/* Core Actions */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={() => setActivePage('encode')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition-all duration-200 flex items-center justify-center space-x-2.5 cursor-pointer"
-          >
-            <Lock className="w-5 h-5" />
-            <span>Hide Data (Encode)</span>
-          </button>
+        {/* Technology Highlights Grid */}
+        <div className="space-y-3">
+          <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#A8AD9B]">
+            Technology Highlights
+          </h3>
 
-          <button
-            onClick={() => setActivePage('decode')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl font-semibold bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 hover:border-emerald-500/60 shadow-lg transition-all duration-200 flex items-center justify-center space-x-2.5 cursor-pointer"
-          >
-            <Unlock className="w-5 h-5 text-emerald-400" />
-            <span>Extract Data (Decode)</span>
-          </button>
-
-          <button
-            onClick={() => setActivePage('analyze')}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-xl font-semibold bg-slate-950 hover:bg-slate-900 text-slate-300 border border-slate-800 hover:border-cyan-500/50 transition-all duration-200 flex items-center justify-center space-x-2 cursor-pointer"
-          >
-            <Search className="w-4 h-4 text-cyan-400" />
-            <span>Analyze Image</span>
-          </button>
-        </div>
-      </section>
-
-      {/* Security Architecture Pipeline Overview */}
-      <section className="bg-slate-900/40 border border-slate-800/80 rounded-3xl p-6 sm:p-8 backdrop-blur-sm space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
-          <div>
-            <h2 className="text-lg font-bold text-slate-100 flex items-center space-x-2">
-              <Shield className="w-5 h-5 text-cyan-400" />
-              <span>Cryptographic & Steganographic Pipeline</span>
-            </h2>
-            <p className="text-xs text-slate-400 font-mono mt-0.5">
-              Defense-in-depth dual layer protection
-            </p>
-          </div>
-          <span className="text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/50 px-2.5 py-1 rounded-full self-start sm:self-auto">
-            Zero-Persistence In-Memory
-          </span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs font-mono">
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-2 relative">
-            <div className="flex items-center justify-between text-cyan-400 font-semibold">
-              <span className="flex items-center space-x-1.5">
-                <Key className="w-4 h-4" />
-                <span>1. Scrypt KDF</span>
-              </span>
-              <span className="text-[10px] text-slate-500">256-bit</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs font-mono">
+            {/* Highlight 1: AES-256-GCM */}
+            <div className="p-4 rounded-2xl bg-[#162716] border border-[#3D5228] space-y-2 hover:border-[#D4A83F]/60 transition-colors">
+              <div className="flex items-center justify-between text-[#F5F3E8] font-semibold">
+                <span className="flex items-center space-x-2">
+                  <Lock className="w-4 h-4 text-[#D4A83F]" />
+                  <span>AES-256-GCM</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#101F12] text-[#D4A83F] border border-[#3D5228] font-bold">
+                  AEAD
+                </span>
+              </div>
+              <p className="text-[#D7D8C9] font-sans text-[11px] leading-relaxed">
+                Authenticated encryption with 12-byte random nonce and 16-byte authentication tag ensuring confidential tamper detection.
+              </p>
             </div>
-            <p className="text-slate-400 font-sans text-[11px] leading-relaxed">
-              Derives 32-byte AES key from password using 16-byte random salt and $N=16384$ memory hardness.
-            </p>
-          </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-2">
-            <div className="flex items-center justify-between text-teal-400 font-semibold">
-              <span className="flex items-center space-x-1.5">
-                <Lock className="w-4 h-4" />
-                <span>2. AES-256-GCM</span>
-              </span>
-              <span className="text-[10px] text-slate-500">AEAD</span>
+            {/* Highlight 2: Scrypt KDF */}
+            <div className="p-4 rounded-2xl bg-[#162716] border border-[#3D5228] space-y-2 hover:border-[#D4A83F]/60 transition-colors">
+              <div className="flex items-center justify-between text-[#F5F3E8] font-semibold">
+                <span className="flex items-center space-x-2">
+                  <Key className="w-4 h-4 text-[#D4A83F]" />
+                  <span>Scrypt KDF</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#101F12] text-[#D7D8C9] border border-[#3D5228] font-bold">
+                  256-bit
+                </span>
+              </div>
+              <p className="text-[#D7D8C9] font-sans text-[11px] leading-relaxed">
+                Derives 32-byte encryption key from passphrase using 16-byte cryptographically random salt and memory-hard iteration count.
+              </p>
             </div>
-            <p className="text-slate-400 font-sans text-[11px] leading-relaxed">
-              Authenticated encryption with 12-byte random nonce and 16-byte tamper-proof authentication tag.
-            </p>
-          </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-2">
-            <div className="flex items-center justify-between text-emerald-400 font-semibold">
-              <span className="flex items-center space-x-1.5">
-                <EyeOff className="w-4 h-4" />
-                <span>3. LSB Encoding</span>
-              </span>
-              <span className="text-[10px] text-slate-500">3 bits/px</span>
+            {/* Highlight 3: LSB Steganography */}
+            <div className="p-4 rounded-2xl bg-[#162716] border border-[#3D5228] space-y-2 hover:border-[#D4A83F]/60 transition-colors">
+              <div className="flex items-center justify-between text-[#F5F3E8] font-semibold">
+                <span className="flex items-center space-x-2">
+                  <Binary className="w-4 h-4 text-[#D4A83F]" />
+                  <span>LSB Steganography</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#101F12] text-[#D4A83F] border border-[#3D5228] font-bold">
+                  3 bits/px
+                </span>
+              </div>
+              <p className="text-[#D7D8C9] font-sans text-[11px] leading-relaxed">
+                Embeds binary ciphertext into RGB color plane least significant bits with zero visible alteration to the carrier image.
+              </p>
             </div>
-            <p className="text-slate-400 font-sans text-[11px] leading-relaxed">
-              Embeds binary ciphertext into RGB color channel least significant bits with zero visual degradation.
-            </p>
-          </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800/80 space-y-2">
-            <div className="flex items-center justify-between text-amber-400 font-semibold">
-              <span className="flex items-center space-x-1.5">
-                <Server className="w-4 h-4" />
-                <span>4. Carrier Export</span>
-              </span>
-              <span className="text-[10px] text-slate-500">PNG Lossless</span>
+            {/* Highlight 4: Authentication */}
+            <div className="p-4 rounded-2xl bg-[#162716] border border-[#3D5228] space-y-2 hover:border-[#D4A83F]/60 transition-colors">
+              <div className="flex items-center justify-between text-[#F5F3E8] font-semibold">
+                <span className="flex items-center space-x-2">
+                  <UserCheck className="w-4 h-4 text-[#D4A83F]" />
+                  <span>Authentication</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#101F12] text-[#3E9B6B] border border-[#3D5228] font-bold">
+                  Argon2id
+                </span>
+              </div>
+              <p className="text-[#D7D8C9] font-sans text-[11px] leading-relaxed">
+                Enforces user identity verification, password complexity checking, and HttpOnly session cookie authorization.
+              </p>
             </div>
-            <p className="text-slate-400 font-sans text-[11px] leading-relaxed">
-              Generates download-ready PNG carrier image. Alpha channel is preserved to protect transparency.
-            </p>
-          </div>
-        </div>
-      </section>
 
-      {/* Feature Grid */}
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 space-y-3">
-          <div className="h-10 w-10 rounded-xl bg-cyan-950 border border-cyan-800/50 flex items-center justify-center text-cyan-400">
-            <Lock className="w-5 h-5" />
-          </div>
-          <h3 className="text-base font-bold text-slate-100">Never Plaintext</h3>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Unlike basic steganography tools, StegoVault refuses unencrypted embeddings. All payloads are encrypted with AES-256-GCM before touching the carrier pixels.
-          </p>
-        </div>
+            {/* Highlight 5: Audit Logging */}
+            <div className="p-4 rounded-2xl bg-[#162716] border border-[#3D5228] space-y-2 hover:border-[#D4A83F]/60 transition-colors">
+              <div className="flex items-center justify-between text-[#F5F3E8] font-semibold">
+                <span className="flex items-center space-x-2">
+                  <History className="w-4 h-4 text-[#D4A83F]" />
+                  <span>Audit Logging</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#101F12] text-[#D4A83F] border border-[#3D5228] font-bold">
+                  Audited
+                </span>
+              </div>
+              <p className="text-[#D7D8C9] font-sans text-[11px] leading-relaxed">
+                Records timestamp, user ID, operation type, IP address, and status in an immutable chronological security audit trail.
+              </p>
+            </div>
 
-        <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 space-y-3">
-          <div className="h-10 w-10 rounded-xl bg-emerald-950 border border-emerald-800/50 flex items-center justify-center text-emerald-400">
-            <Zap className="w-5 h-5" />
+            {/* Highlight 6: Secure Image Processing */}
+            <div className="p-4 rounded-2xl bg-[#162716] border border-[#3D5228] space-y-2 hover:border-[#D4A83F]/60 transition-colors">
+              <div className="flex items-center justify-between text-[#F5F3E8] font-semibold">
+                <span className="flex items-center space-x-2">
+                  <Server className="w-4 h-4 text-[#D4A83F]" />
+                  <span>Zero-Persistence</span>
+                </span>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-[#101F12] text-[#D7D8C9] border border-[#3D5228] font-bold">
+                  In-Memory
+                </span>
+              </div>
+              <p className="text-[#D7D8C9] font-sans text-[11px] leading-relaxed">
+                All image processing executes strictly in volatile RAM memory buffers without writing unencrypted cover images to disk.
+              </p>
+            </div>
           </div>
-          <h3 className="text-base font-bold text-slate-100">Tamper Detection</h3>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            GCM authenticated encryption guarantees integrity. If an image is cropped, compressed, or tampered with, decoding fails safely rather than returning garbage data.
-          </p>
-        </div>
-
-        <div className="p-6 rounded-3xl bg-slate-900/40 border border-slate-800/80 space-y-3">
-          <div className="h-10 w-10 rounded-xl bg-teal-950 border border-teal-800/50 flex items-center justify-center text-teal-400">
-            <Server className="w-5 h-5" />
-          </div>
-          <h3 className="text-base font-bold text-slate-100">Air-Gapped & Private</h3>
-          <p className="text-xs text-slate-400 leading-relaxed">
-            Zero cloud databases, zero external AI APIs, and zero file persistence. All steganographic computations execute in volatile RAM and are discarded immediately.
-          </p>
         </div>
       </section>
     </div>
