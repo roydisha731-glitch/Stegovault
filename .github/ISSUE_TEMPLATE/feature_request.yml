@@ -1,0 +1,36 @@
+name: Feature Request
+description: Propose a new feature, cryptographic enhancement, or UX improvement for StegoVault.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Motivation
+      description: Describe the problem or use case this feature would solve.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the desired behaviour, API changes, or UI flow.
+    validations:
+      required: true
+
+  - type: textarea
+    id: security
+    attributes:
+      label: Security & Backward Compatibility Considerations
+      description: Does this affect payload formats (v1/v2), authentication, resource limits, or privacy guarantees?
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives Considered
+      description: Any alternative approaches you considered.
+    validations:
+      required: false
